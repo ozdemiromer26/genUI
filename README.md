@@ -14,7 +14,7 @@ Depolar arası kararlar (depolar, ortak giriş, sürümleme ve yayın): genarch 
 | `css/tokens.css` | `tokens.json`'dan üretilir (`pnpm tokens`): ölçekler `:root`'ta, her tema `[data-theme="…"]` altında, yazı stilleri `.ty-*` |
 | `css/bundle.css` | Bileşen sınıfları (`.gs-*`, telefon için `.m-*`); her değer `tokens.css`'ten gelir |
 | `src/icons/` | İkon seti: `Icon` (iki tonlu, 127 ikon) ve `Glyph` (tek tonlu arayüz işaretleri, 39 glif); `dist/`'e derlenir |
-| `src/components/` | Ortak bileşenler: `TypeCard` (Özellikler'in başındaki tip seçici), `ProfileMenu` (sağ üstteki hesap denetimi: "Giriş yap" ya da avatar ve menüsü) |
+| `src/components/` | Ortak bileşenler: `TypeCard` (Özellikler'in başındaki tip seçici), `ProfileMenu` (sağ üstteki hesap denetimi: "Giriş yap" ya da avatar ve menüsü), `Splash` (açılış ekranı) |
 
 Sıradakiler: özellik satırları ve bölümler, menü, diyalog, bildirim, alt sayfa, panel rayı. Bir şey ancak iki uygulama da kullanıyorsa buraya gelir.
 
@@ -81,3 +81,28 @@ denenir.
 ## Lisans
 
 [MIT](LICENSE). "genarch" ve "genurban" adları ve logoları lisansa dahil değildir.
+
+## Açılış ekranı (`Splash`)
+
+Uygulama ilk çizimden ekrana gelene kadar gösterir: önce hesabı denetler, sonra kodunu yükler, motorunu başlatır. Her
+aşamada `label` (aşamanın adı) ve `range` (çubuğun o aşamadaki payı, yüzde) verilir. Çubuk aşamanın içinde sonuna doğru
+yavaşlayarak ilerler, hiç durmaz; yeni aşamada ileri sıçrar; `done` çubuğu doldurur ve ekranı yumuşakça kaldırır.
+`slowAfter` (12 sn) geçince `slow` notu ve yenileme düğmesi, tarayıcı çevrimdışıyken `offline` notu görünür. `error`
+çubuğun yerine anlaşılır cümleyi, küçük harflerle teknik nedeni ve "Yeniden dene"yi koyar.
+
+İlk çizim yalnız özelliklere bağlıdır: aynı işaretleme sayfanın HTML'inde durabilir (sunucuda çizim ya da
+`index.html`'e yazılmış hâli), açılış ekranı ilk boyamadan görünür. Önerilen aşamalar:
+
+```tsx
+const STAGES = { auth: [4, 38], redirect: [38, 92], app: [40, 72], engine: [72, 96] } as const;
+
+<Splash
+  name="genarch"
+  mark={{ light: "/brand/mark-light.svg", dark: "/brand/mark-dark.svg" }}
+  label={t("boot.auth")}
+  range={STAGES.auth}
+  slow={{ text: t("boot.slow"), reloadLabel: t("boot.reload") }}
+  offline={t("boot.offline")}
+  foot={`genarch.io · ${version}`}
+/>
+```

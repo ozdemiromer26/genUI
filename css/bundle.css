@@ -556,6 +556,24 @@ html:not([data-theme^="genurban"]) .gs-pv [data-for="genurban"] { display: none 
   [data-theme$="-dark"] { --line-control: #6b7274; --line-hover: #8a9193; }
 }
 
+/* ── Splash (Splash) ─────────────────────────────────────
+   From the first paint until the app is on screen: the mark, a thin bar that follows the app's stages, the stage
+   in words, a note (long wait, offline, failure) and the version at the foot. Over everything, in the app's theme. */
+.gs-splash { position: fixed; inset: 0; z-index: 1000; display: grid; grid-template-rows: 1fr auto; background: var(--surface); color: var(--ink); font-family: var(--font-sans); font-size: 13px; line-height: 1.45; transition: opacity 0.24s ease, visibility 0s linear 0.24s; }
+.gs-splash.out { opacity: 0; visibility: hidden; pointer-events: none; }
+.gs-splash-c { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 22px; padding: var(--space-24); }
+.gs-splash-mark { width: 72px; height: 72px; display: grid; place-items: center; border: 1px solid var(--line); border-radius: 20px; background: var(--surface); box-shadow: var(--shadow-sm), 0 8px 24px -12px rgba(0, 0, 0, 0.18); animation: gs-splash-breathe 2.4s ease-in-out infinite; }
+.gs-splash-mark img { width: 36px; height: 36px; }
+.gs-splash-track { display: block; width: 168px; height: 2px; overflow: hidden; border-radius: 2px; background: var(--line); }
+.gs-splash-fill { display: block; width: 100%; height: 100%; border-radius: 2px; background: var(--accent); transform: scaleX(0); transform-origin: left; transition: transform 0.3s ease-out; }
+.gs-splash-stage { min-height: 19px; margin: -10px 0 0; color: var(--ink-muted); font-size: 12.5px; text-align: center; }
+.gs-splash-note { display: grid; justify-items: center; gap: 10px; max-width: 300px; margin-top: -4px; text-align: center; color: var(--ink-muted); }
+.gs-splash-note p { margin: 0; }
+.gs-splash-detail { max-width: 100%; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; font: 400 11px/1.4 var(--font-mono); opacity: 0.75; }
+.gs-splash-foot { padding: 0 var(--space-16) max(20px, env(safe-area-inset-bottom)); text-align: center; color: var(--ink-muted); font: 400 11px/1 var(--font-mono); letter-spacing: 0.02em; }
+@keyframes gs-splash-breathe { 50% { transform: scale(0.97); } }
+@media (prefers-reduced-motion: reduce) { .gs-splash-mark { animation: none; } .gs-splash-fill { transition: none; } }
+
 /* ── Start screen and File tab (StartScreen) ─────────────
    Office-style backstage: a dark brand-coloured pane on the left (backstage-*),
    the page on the right — new project cards, recent projects, About. In the editor
