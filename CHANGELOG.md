@@ -1,5 +1,17 @@
 # @genarch/genui
 
+## 0.3.0
+
+### Minor Changes
+
+- 22262e0: Yeni ikon `shaft`: asansör ya da tesisat boşluğu (köşegenleriyle çizilmiş dikdörtgen).
+- 6c05232: Yeni bileşen `Splash`: uygulamanın açılış ekranı (logo, uygulamanın gerçek aşamalarını izleyen ince ilerleme çubuğu, aşamanın adı; uzun bekleme, bağlantı yok ve hata durumları; altta sürüm). Sınıflar `.gs-splash*`; bütün metinler uygulamadan gelir.
+- 006f719: Başlık çubuğunda pencere denetimleri (küçült, ekranı kapla, kapat) için `.gs-winctl` stili kaldırıldı: uygulamalar tarayıcıda çalışır, pencereyi tarayıcı yönetir. Başlık çubuğu artık sağda da 10px boşluk bırakır. Kırıcı: `.gs-winctl` sınıfını kullanan varsa (genarch ve genurban kullanmıyor) stilini kendisi vermeli.
+
+### Patch Changes
+
+- e295e0c: Proje kartında uzun bilgi satırı (tarih · sayılar) artık düğmelerin altına taşmıyor; sığmayan kısım üç noktayla kısalıyor.
+
 ## 0.2.0
 
 ### Minor Changes
